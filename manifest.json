@@ -1,0 +1,17 @@
+{
+  "name": "VOLLEY U17 Training Tracker",
+  "short_name": "VOLLEY U17",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f2f5f8",
+  "theme_color": "#10243b",
+  "description": "Jadual latihan bola tampar menuju tournament 30 Januari 2027.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="VOLLEY U17 - jadual latihan bola tampar menuju kejohanan 30 Januari 2027.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>VOLLEY U17</title>
+<style>
+:root{--navy:#10243b;--blue:#1c4265;--red:#e34c55;--bg:#f2f5f8;--ink:#172536;--muted:#667789;--line:#dce4ec;--green:#16865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:linear-gradient(145deg,#10243b,#1d496d);color:white;padding:24px 18px 22px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:850;letter-spacing:1.5px}
+.pill{font-size:10px;background:#1d765b;color:#d9fff0;padding:6px 9px;border-radius:99px;letter-spacing:.7px}
+.kicker{font-size:11px;color:#b9c9d9;letter-spacing:1.4px;margin-top:24px}
+.count{font-size:48px;line-height:1.05;font-weight:850;margin:5px 0}
+.date{font-size:13px;color:#d1dce8}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.stat{background:#ffffff14;border:1px solid #ffffff1c;border-radius:14px;padding:11px}
+.stat strong{display:block;font-size:22px}.stat span{font-size:11px;color:#c5d2df}
+main{max-width:700px;margin:auto;padding:16px 14px 90px}
+.tabs{display:flex;gap:8px;margin:0 0 15px;overflow:auto}
+.tab{border:0;background:#e2e9f0;color:#43566a;border-radius:99px;padding:10px 15px;font-weight:700;white-space:nowrap}
+.tab.active{background:var(--navy);color:white}
+.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #132a3b08}
+h2{font-size:17px;margin:0 0 11px}h3{font-size:14px;margin:0}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.progress{height:9px;background:#e8edf2;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:var(--green);width:0%;border-radius:99px;transition:width .2s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:10px;font-weight:800;letter-spacing:.5px;border-radius:7px;padding:5px 7px;background:#e8eef5;color:#27435d}
+.tag.rest{background:#eaf4ee;color:#23734c}.tag.game{background:#fff0e8;color:#a44a22}
+.day{display:grid;grid-template-columns:55px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #edf1f4}
+.day:last-child{border:0}.daydate{font-size:12px;font-weight:800}.dayname{font-size:11px;color:var(--muted)}
+.daytitle{font-size:13px;font-weight:750}.daynote{font-size:11px;color:var(--muted);margin-top:3px}
+button{font:inherit;cursor:pointer}.done{border:1px solid #b9d9c9;background:#eef8f2;color:#16744b;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:750}
+.done.checked{background:var(--green);color:white;border-color:var(--green)}
+.exercise{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #edf1f4}
+.exercise:last-child{border:0}.exercise input{width:18px;height:18px;accent-color:var(--green);margin-top:2px}
+.exercise b{font-size:13px}.exercise small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.btn{background:var(--navy);color:white;border:0;border-radius:11px;padding:11px 14px;font-weight:750}
+.btn.secondary{background:#e8eef5;color:#29435b}
+footer{text-align:center;color:#8492a0;font-size:10px;padding:18px}
+.install{display:none;margin:0 0 12px;width:100%}
+@media(min-width:600px){header{padding-left:max(22px,calc((100% - 660px)/2));padding-right:max(22px,calc((100% - 660px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span>VOLLEY U17</span><span class="pill">TRAINING MODE</span></div>
+ <div class="kicker">COUNTDOWN TO TOURNAMENT</div>
+ <div class="count" id="countdown">—</div>
+ <div class="date">30 JANUARI 2027</div>
+ <div class="stats">
+  <div class="stat"><strong id="completed">0</strong><span>Latihan selesai</span></div>
+  <div class="stat"><strong id="percent">0%</strong><span>Progress program</span></div>
+ </div>
+</header>
+<main>
+ <button class="btn install" id="installBtn">＋ Pasang VOLLEY U17</button>
+ <nav class="tabs">
+  <button class="tab active" data-tab="home">Utama</button>
+  <button class="tab" data-tab="schedule">Jadual</button>
+  <button class="tab" data-tab="workouts">Senaman</button>
+ </nav>
+ <section class="panel active" id="home">
+  <div class="card">
+   <div class="row"><h2>Progress latihan</h2><span class="tag" id="progressLabel">SEDANG BERJALAN</span></div>
+   <div class="progress"><i id="bar"></i></div>
+   <div class="row muted"><span id="progressText">0 daripada 54 hari ditanda selesai</span><span id="percent2">0%</span></div>
+  </div>
+  <div class="card">
+   <div class="row"><h2>Latihan hari ini</h2><span class="tag" id="todayTag">—</span></div>
+   <h3 id="todayTitle" style="margin:7px 0">Memuatkan jadual…</h3>
+   <p class="muted" id="todayDesc"></p>
+   <button class="btn" id="todayAction">Lihat senaman</button>
+  </div>
+  <div class="card">
+   <h2>Fokus utama</h2>
+   <div class="row"><span>🏐 Kemahiran bola</span><b>Passing · Setting · Servis</b></div><hr style="border:0;border-top:1px solid #edf1f4">
+   <div class="row"><span>⬆️ Lompatan</span><b>Kekuatan kaki</b></div><hr style="border:0;border-top:1px solid #edf1f4">
+   <div class="row"><span>🏃 Stamina</span><b>Jogging · Interval</b></div>
+  </div>
+  <div class="card muted"><b>Ingat:</b> Panaskan badan 8–10 minit sebelum latihan. Berhenti jika sakit, pening atau terlalu letih. Utamakan teknik, air, makanan mencukupi dan tidur 8–10 jam.</div>
+ </section>
+ <section class="panel" id="schedule">
+  <div class="card">
+   <div class="row"><h2>Jadual harian</h2><span class="muted">8 Dis – 30 Jan</span></div>
+   <p class="muted">Tandakan sesi selepas selesai. Rekod disimpan pada telefon ini.</p>
+   <div id="days"></div>
+  </div>
+ </section>
+ <section class="panel" id="workouts">
+  <div class="card"><h2>A — Lompatan + kaki</h2><p class="muted">Rehat 60–90 saat antara set. Mendarat dengan stabil.</p>
+   <div class="exercise"><input type="checkbox"><div><b>Squat — 2 × 10</b><small>Gerakan terkawal, belakang neutral.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Reverse lunge — 2 × 8 setiap kaki</b><small>Pastikan lutut selari dengan kaki.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Calf raise — 2 × 15</b><small>Naik dan turun perlahan.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Snap-down — 2 × 5</b><small>Latih posisi mendarat yang stabil.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Squat jump — 3 × 4</b><small>Lompatan berkualiti, rehat penuh antara set.</small></div></div>
+  </div>
+  <div class="card"><h2>B — Bola + interval</h2>
+   <div class="exercise"><input type="checkbox"><div><b>Passing bawah — 3 × 15</b><small>Ke dinding atau bersama pasangan.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Setting — 3 × 15</b><small>Fokus sentuhan dan kawalan.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Servis — 10 hingga 15 kali</b><small>Utamakan teknik dan ketepatan.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Gerak kaki — 4 × 20 saat</b><small>Gerakan ringan dan terkawal.</small></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Jog 1 minit + jalan 1 minit</b><small>6–8 pusingan; mula dengan 6.</small></div></div>
+  </div>
+  <div class="card"><h2>C — Kekuatan + lompatan ringan</h2>
+   <div class="exercise"><input type="checkbox"><div><b>Glute bridge — 2 × 12</b></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Split squat — 2 × 8 setiap kaki</b></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Calf raise — 2 × 15</b></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Plank — 3 × 20 saat</b></div></div>
+   <div class="exercise"><input type="checkbox"><div><b>Broad jump — 3 × 3</b><small>Mendarat stabil; jangan kejar jarak maksimum.</small></div></div>
+  </div>
+  <div class="card"><h2>D — Stamina + bola</h2><p class="muted">Jog perlahan 15–20 minit pada kadar masih boleh bercakap. Kemudian passing, setting dan servis selama 15–20 minit.</p></div>
+  <div class="card"><h2>E — Pemulihan</h2><p class="muted">Rehat penuh atau berjalan santai 10–20 minit dan mobiliti ringan. Tiada lompatan atau latihan berat.</p></div>
+  <div class="card"><h2>F — Bola ringan</h2><p class="muted">Latihan sentuhan bola 15–20 minit sahaja: passing dan setting tanpa conditioning berat.</p></div>
+ </section>
+ <footer>VOLLEY U17 · Latih dengan bijak, bermain dengan yakin.</footer>
+</main>
+<script>
+const start = new Date(2026,11,8), end = new Date(2027,0,30), tournament = new Date(2027,0,30);
+const patterns = {0:["E","Rehat / pemulihan"],1:["A","Lompatan + kaki"],2:["B","Bola + interval"],3:["E","Rehat / mobiliti"],4:["C","Kekuatan + lompatan"],5:["D","Stamina + bola"],6:["F","Bola ringan"]};
+const names=["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"];
+const special = {
+ "2027-01-25":["E","Rehat / pemulihan","Mula kurangkan beban."],
+ "2027-01-26":["B","Bola ringan + interval pendek","Interval 4 pusingan sahaja."],
+ "2027-01-27":["E","Rehat","Utamakan tidur."],
+ "2027-01-28":["F","Bola ringan","15 minit, tanpa lompatan berat."],
+ "2027-01-29":["E","Rehat penuh","Sediakan barang kejohanan."],
+ "2027-01-30":["GAME","HARI TOURNAMENT","Pemanasan 10–15 minit; ikut jurulatih."]
+};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dateFmt=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+const storageKey="volleyU17Done_v1";
+let done={}; try{done=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){}
+const entries=[];
+for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+ let k=key(d), p=special[k]||[...patterns[d.getDay()],"Ikut kod sesi di tab Senaman."];
+ entries.push({date:new Date(d),key:k,code:p[0],title:p[1],note:p[2]||"Ikut kod sesi di tab Senaman."});
+}
+function updateProgress(){
+ let n=entries.filter(x=>done[x.key]).length, pct=Math.round(n/entries.length*100);
+ document.getElementById("completed").textContent=n;
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("percent2").textContent=pct+"%";
+ document.getElementById("progressText").textContent=`${n} daripada ${entries.length} hari ditanda selesai`;
+ document.getElementById("bar").style.width=pct+"%";
+}
+function renderDays(){
+ const host=document.getElementById("days"); host.innerHTML="";
+ entries.forEach(x=>{
+  const div=document.createElement("div");div.className="day";
+  const left=document.createElement("div");left.innerHTML=`<div class="daydate">${dateFmt(x.date)}</div><div class="dayname">${names[x.date.getDay()]}</div>`;
+  const mid=document.createElement("div");
+  const tag=x.code==="E"?"rest":x.code==="GAME"?"game":"";
+  mid.innerHTML=`<div><span class="tag ${tag}">${x.code}</span> <span class="daytitle">${x.title}</span></div><div class="daynote">${x.note}</div>`;
+  const b=document.createElement("button");b.className="done"+(done[x.key]?" checked":"");b.textContent=done[x.key]?"Selesai ✓":"Tanda";
+  b.onclick=()=>{done[x.key]=!done[x.key];if(!done[x.key])delete done[x.key];localStorage.setItem(storageKey,JSON.stringify(done));renderDays();updateProgress();};
+  div.append(left,mid,b);host.append(div);
+ }); updateProgress();
+}
+function setTab(id){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+document.getElementById("todayAction").onclick=()=>setTab("workouts");
+const now=new Date();now.setHours(0,0,0,0);
+const daysLeft=Math.ceil((tournament-now)/86400000);
+document.getElementById("countdown").textContent=daysLeft>0?daysLeft+" HARI":daysLeft===0?"HARI INI":"SELESAI";
+const todayEntry=entries.find(x=>x.key===key(now));
+if(todayEntry){document.getElementById("todayTag").textContent=todayEntry.code;document.getElementById("todayTitle").textContent=todayEntry.title;document.getElementById("todayDesc").textContent=todayEntry.note;}
+else if(now<start){document.getElementById("todayTag").textContent="BELUM MULA";document.getElementById("todayTitle").textContent="Program bermula 8 Disember";document.getElementById("todayDesc").textContent="Semak jadual untuk persediaan.";}
+else {document.getElementById("todayTag").textContent="SELESAI";document.getElementById("todayTitle").textContent="Semoga berjaya!";document.getElementById("todayDesc").textContent="Tournament telah berlalu.";}
+renderDays();
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").style.display="block";});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else{alert("Buka menu Chrome (⋮) dan pilih 'Add to Home screen' atau 'Install app'.");}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
